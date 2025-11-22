@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   backend:
     build: ./backend
@@ -10,8 +8,6 @@ services:
       - SECRET_KEY=your-secret-key-here
     volumes:
       - ./instance:/app/instance
-    depends_on:
-      - db
     networks:
       - ecommerce-network
 
@@ -22,13 +18,6 @@ services:
     networks:
       - ecommerce-network
 
-  db:
-    image: sqlite3:latest
-    volumes:
-      - ./instance:/data
-    command: sh -c "cp /data/ecommerce.db /data/ecommerce.db.backup 2>/dev/null || echo 'No existing DB'"
-    networks:
-      - ecommerce-network
 
 networks:
   ecommerce-network:
